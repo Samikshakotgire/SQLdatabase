@@ -1,6 +1,6 @@
-## Conversational Database Assistant
+# Conversational Database Assistant
 
-# Chat with SQL Database using LangChain and Streamlit
+## Chat with SQL Database using LangChain and Streamlit
 
 This project demonstrates an interactive chat interface for querying SQL databases using natural language. It leverages [LangChain](https://python.langchain.com/) for language model integration and [Streamlit](https://streamlit.io/) for the web interface. The application supports both SQLite and MySQL databases.
 
