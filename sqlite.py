@@ -1,36 +1,45 @@
 import sqlite3
 
-## connect to sqlite
-connection = sqlite3.connect("student.db")
-## here student.db is the name of the database.
+# Delete if exists, create fresh
+try:
+    conn = sqlite3.connect("student.db")
+    conn.execute("DROP TABLE IF EXISTS STUDENT")
+    print("Dropped existing STUDENT table")
+except:
+    pass
 
-## create a cursor object to inset record, create table 
-cursor = connection.cursor()
+conn = sqlite3.connect("student.db")
+cursor = conn.cursor()
 
-## create the table
-table_info = """
-create table STUDENT(NAME VARCHAR(25), CLASS VARCHAR(25),
-SECTION VARCHAR(25), MARKS INT)
-"""
+# Safe table creation
+cursor.execute("""
+CREATE TABLE STUDENT(
+    NAME VARCHAR(25), 
+    CLASS VARCHAR(25),
+    SECTION VARCHAR(25), 
+    MARKS INT
+)
+""")
 
-## for executing the table_info
-cursor.execute(table_info)
+# Insert records
+records = [
+    ('Paul', 'Senior AI Engineer', 'A', 100),
+    ('Adarsh', 'Software Developer', 'A', 95),
+    ('Filip', 'Senior AI Scientist', 'A', 100),
+    ('Frankie', 'Senior AI Engineer', 'A', 100),
+    ('Jerry', 'AI Engineer', 'A', 100)
+]
 
-## Insert some more records
-cursor.execute('''Insert Into STUDENT values('Paul', 'Senior AI Engineer', 'A', 100)''')
-cursor.execute('''Insert Into STUDENT values('Adarsh', 'Software Developer', 'A', 95)''')
-cursor.execute('''Insert Into STUDENT values('Filip', 'Senior AI Scientist', 'A', 100)''')
-cursor.execute('''Insert Into STUDENT values('Frankie', 'Senior AI Engineer', 'A', 100)''')
-cursor.execute('''Insert Into STUDENT values('Jerry', 'AI Engineer', 'A', 100)''')
+for record in records:
+    cursor.execute('INSERT INTO STUDENT VALUES(?, ?, ?, ?)', record)
 
-## Display all the records
-print("The inserted records are")
-data = cursor.execute('''Select * from STUDENT''')
+conn.commit()
 
-## traversing each and every row
-for row in data:
+# Verify
+cursor.execute('SELECT * FROM STUDENT')
+print("✅ STUDENT table created with data:")
+for row in cursor.fetchall():
     print(row)
 
-## Commit your changes in the database
-connection.commit()
-connection.close()
+conn.close()
+print("✅ student.db ready for Streamlit!")
