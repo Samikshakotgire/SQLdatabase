@@ -14,7 +14,6 @@ import os
 # Load .env file (professional approach)
 load_dotenv()
 env_api_key = os.getenv("GROQ_API_KEY")
-
 st.set_page_config(page_title="LangChain: Chat with SQL DB", page_icon="🦜")
 st.title("🦜 LangChain: Chat with SQL DB")
 
